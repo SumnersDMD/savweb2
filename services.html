@@ -101,6 +101,15 @@
         <section class="cta-section">
             <div class="cta-content">
                 <h3>Ready to implement these systems?</h3>
+                <div class="time-calculator" hidden>
+                    <h4>How much time could you save?</h4>
+                    <label for="admin-hours">Weekly hours spent on admin <strong id="hours-value"></strong></label>
+                    <input type="range" id="admin-hours" min="0" max="60" value="10">
+                    <label for="time-cut">Target reduction <strong id="cut-value"></strong></label>
+                    <input type="range" id="time-cut" min="0" max="100" step="5" value="25">
+                    <output for="admin-hours time-cut" aria-live="polite"></output>
+                    <small>Estimate based on 52 weeks at your target reduction.</small>
+                </div>
                 <p>Let's discuss which of our services best fits your current business needs.</p>
                 <a href="contact.html" class="btn-primary">Get In Touch</a>
             </div>
