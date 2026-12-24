@@ -267,14 +267,23 @@ a { text-decoration: none; color: inherit; transition: all 0.4s cubic-bezier(0.2
 .form-btn { width: 100%; cursor: pointer; font-family: var(--font-body); margin-top: 1rem; }
 
 /* --- FOOTER --- */
-footer { background-color: var(--forest-green); padding: 4rem 0; color: var(--sand-beige); }
-.footer-content { display: flex; justify-content: space-between; align-items: center; }
-.footer-brand { display: flex; flex-direction: column; line-height: 1; }
-.footer-brand .logo-main { color: var(--sand-beige); font-size: 2rem; }
-.footer-brand .logo-sub { color: var(--dusty-pink); font-size: 0.65rem; }
-.footer-links { text-align: right; }
-.footer-links p { color: var(--sand-beige); font-size: 0.8rem; margin-bottom: 0.5rem; opacity: 0.8; }
-.footer-tagline { letter-spacing: 0.2em; color: var(--dusty-pink) !important; font-weight: 500; }
+footer { background: var(--forest-green); color: var(--sand-beige); padding: 3rem 0 4.5rem; }
+.footer-content, .footer-base { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.footer-content { font-size: .9rem; }
+.footer-brand { display: grid; justify-items: center; line-height: 1; }
+.footer-brand img { margin-bottom: .5rem; }
+.footer-brand .logo-main { color: inherit; font-size: 2rem; }
+.footer-brand .logo-sub { color: var(--dusty-pink); font-size: .65rem; }
+.footer-contact { display: grid; gap: .5rem; text-align: right; overflow-wrap: anywhere; }
+.footer-contact span { font-size: .8rem; }
+footer a:is(:hover, :focus-visible) { color: var(--dusty-pink); text-decoration: underline; text-underline-offset: .3em; }
+.footer-base { border-top: 1px solid #e8e2d640; margin-top: 2rem; padding-top: 1.5rem; font-size: .78rem; }
+.footer-tagline { letter-spacing: .18em; color: var(--dusty-pink); text-transform: uppercase; font-weight: 500; }
+@media (max-width: 900px) {
+    .footer-content, .footer-base { flex-direction: column; text-align: center; }
+    .footer-contact { text-align: center; }
+    .footer-base { gap: .75rem; }
+}
 
 /* --- ANIMATIONS --- */
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -309,8 +318,6 @@ footer { background-color: var(--forest-green); padding: 4rem 0; color: var(--sa
 }
 @media (max-width: 600px) {
     .hero-title { font-size: 2.8rem; }
-    .footer-content { flex-direction: column; text-align: center; gap: 2rem; }
-    .footer-links { text-align: center; }
 }
 
 .hero { height: auto; min-height: 100vh; min-height: 100svh; }
