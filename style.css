@@ -197,7 +197,7 @@ a { text-decoration: none; color: inherit; transition: all 0.4s cubic-bezier(0.2
 .pillar-sublist li:last-child { margin-bottom: 0; }
 
 /* --- TESTIMONIALS --- */
-.testimonial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 1000px; margin: 0 auto; }
+.testimonial-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; max-width: 50rem; margin: 0 auto; }
 .testimonial-card { background-color: var(--white); padding: 4rem 3rem; border-radius: 2px; box-shadow: 0 15px 40px rgba(44, 48, 44, 0.05); position: relative; text-align: center; }
 .quote-mark { font-family: var(--font-heading); font-size: 5rem; color: var(--dusty-pink); line-height: 0; position: absolute; top: 40px; left: 50%; transform: translateX(-50%); opacity: 0.4; }
 .quote { font-family: var(--font-heading); font-size: 1.3rem; font-style: italic; color: var(--forest-green); line-height: 1.6; margin-bottom: 2rem; position: relative; z-index: 1; }
@@ -297,7 +297,6 @@ footer a:is(:hover, :focus-visible) { color: var(--dusty-pink); text-decoration:
 @media (max-width: 900px) {
     .hero-title { font-size: 4rem; }
     .contact-split { grid-template-columns: 1fr; }
-    .testimonial-grid { grid-template-columns: 1fr; }
     .navbar { padding: 1rem 2rem; }
     .menu-toggle { display: block; }
     .nav-links {
@@ -317,6 +316,8 @@ footer a:is(:hover, :focus-visible) { color: var(--dusty-pink); text-decoration:
     .nav-links a { display: block; padding: 0.8rem 0; }
 }
 @media (max-width: 600px) {
+    .testimonial-card { padding: 4rem 1rem 2rem; }
+    .testimonial-card .quote { font-size: 1.125rem; margin-bottom: 1.25rem; }
     .hero-title { font-size: 2.8rem; }
 }
 
