@@ -64,3 +64,49 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     const targets = '.section-header, .hub-card, .testimonial-card, .cta-section .container, .text-content p, .image-wrapper';
     document.querySelectorAll(targets).forEach(element => reveals.observe(element));
 }
+
+// Partner homepages can share their Open Graph tags by allowing cross-origin reads.
+document.querySelectorAll('.client-logo-row [data-site-preview]').forEach(link => {
+    const card = document.createElement('span');
+    const title = document.createElement('strong');
+    const domain = document.createElement('small');
+    card.className = 'client-preview';
+    card.id = 'preview-' + link.hostname;
+    title.textContent = link.querySelector('img').alt;
+    domain.textContent = link.hostname;
+    card.append(title, domain);
+    link.append(card);
+    link.setAttribute('aria-describedby', card.id);
+
+    async function loadPreview() {
+        link.removeEventListener('mouseenter', loadPreview);
+        link.removeEventListener('focus', loadPreview);
+        try {
+            const response = await fetch(link.href, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+            if (!response.ok) return;
+            const page = document.createElement('template');
+            page.innerHTML = await response.text();
+            const tag = name => page.content.querySelector('meta[property="og:' + name + '"]')?.content.trim();
+            title.textContent = tag('title') || page.content.querySelector('title')?.textContent.trim() || title.textContent;
+            const description = tag('description') || page.content.querySelector('meta[name="description"]')?.content.trim();
+            if (description) domain.before(description);
+            const logo = link.querySelector('img').cloneNode();
+            logo.alt = '';
+            logo.removeAttribute('loading');
+            card.prepend(logo);
+            if (tag('image')) {
+                const url = new URL(tag('image'), response.url);
+                if (url.protocol !== 'https:') return;
+                const image = new Image();
+                image.alt = '';
+                image.referrerPolicy = 'no-referrer';
+                image.onload = () => logo.replaceWith(image);
+                image.src = url.href;
+            }
+        } catch {
+            // Keep the local name and domain when the partner site is unavailable.
+        }
+    }
+    link.addEventListener('mouseenter', loadPreview);
+    link.addEventListener('focus', loadPreview);
+});
